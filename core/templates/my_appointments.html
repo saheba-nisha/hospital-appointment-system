@@ -1,0 +1,250 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="appointments-section">
+
+    <h1>My Appointments</h1>
+
+    <p>
+        View all your booked appointments.
+    </p>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Doctor</th>
+                    <th>Specialization</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                    <th>Receipt</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for appointment in appointments %}
+
+                <tr>
+
+                    <td>
+                        Dr. {{ appointment.doctor.name }}
+                    </td>
+
+                    <td>
+                        {{ appointment.doctor.specialization }}
+                    </td>
+
+                    <td>
+                        {{ appointment.appointment_date }}
+                    </td>
+
+                    <td>
+                        {{ appointment.appointment_time }}
+                    </td>
+
+                    <td>
+
+                        {% if appointment.status == 'Approved' %}
+
+                            <span class="approved">
+                                Approved
+                            </span>
+
+                        {% elif appointment.status == 'Rejected' %}
+                            <span class="rejected">
+                                 Rejected
+                            </span>
+
+                        {% elif appointment.status == 'Pending' %}
+
+                            <span class="pending">
+                                Pending
+                            </span>
+                        {% elif appointment.status == 'Cancelled' %}
+
+                           <span class="cancelled">
+                               Cancelled
+                            </span>
+                        {% else %}
+
+                            <span class="completed">
+                                Completed
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+                    <td>
+
+    {% if appointment.status == 'Pending' %}
+
+    <a href="{% url 'cancel_appointment' appointment.id %}"
+       class="cancel-btn"
+       onclick="return confirm('Are you sure you want to cancel this appointment?')">
+        Cancel
+    </a>
+
+    {% else %}
+
+    -
+
+    {% endif %}
+
+</td>
+ <td>
+
+                <a href="{% url 'download_receipt' appointment.id %}"
+                   class="pdf-btn">
+
+                    Download Receipt
+
+                </a>
+
+            </td>
+
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5">
+
+                        No appointments found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<style>
+
+.appointments-section{
+    padding:60px 8%;
+    min-height:100vh;
+    background:#f8fafc;
+}
+
+.appointments-section h1{
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.appointments-section p{
+    color:#64748b;
+    margin-bottom:30px;
+}
+
+.table-container{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#0ea5e9;
+    color:white;
+}
+
+th{
+    padding:18px;
+    text-align:left;
+}
+
+td{
+    padding:18px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+tr:hover{
+    background:#f8fafc;
+}
+
+.approved{
+    background:#dcfce7;
+    color:#166534;
+    padding:8px 15px;
+    border-radius:20px;
+}
+.rejected{
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.pending{
+    background:#fef9c3;
+    color:#854d0e;
+    padding:8px 15px;
+    border-radius:20px;
+}
+.cancelled{
+    background:#e5e7eb;
+    color:#374151;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.completed{
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:8px 15px;
+    border-radius:20px;
+}
+.cancel-btn{
+    background:#ef4444;
+    color:white;
+    text-decoration:none;
+    padding:8px 15px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.cancel-btn:hover{
+    background:#dc2626;
+}
+.pdf-btn{
+    background:#2563eb;
+    color:white;
+    padding:8px 15px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+}
+
+.pdf-btn:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+{% endblock %}

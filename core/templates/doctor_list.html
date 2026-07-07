@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="doctor-section">
+
+    <h1>Our Doctors</h1>
+    <p>Choose the right specialist for your healthcare needs.</p>
+
+    <div class="doctor-grid">
+
+        {% for doctor in doctors %}
+
+        <div class="doctor-card">
+   
+            <div class="doctor-image">
+                👨‍⚕️
+            </div>
+
+            <h3>Dr. {{ doctor.name }}</h3>
+
+            <h4>{{ doctor.specialization }}</h4>
+
+            <p>
+                Experienced healthcare professional dedicated
+                to providing quality patient care.
+            </p>
+         <a href="{% url 'doctor_profile' doctor.id %}"
+   class="profile-btn">
+    View Profile
+</a>
+
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<style>
+
+.doctor-section{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.doctor-section h1{
+    font-size:48px;
+    color:#0f172a;
+}
+
+.doctor-section p{
+    color:#64748b;
+    margin-top:15px;
+}
+
+.doctor-grid{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.doctor-card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.doctor-card:hover{
+    transform:translateY(-10px);
+}
+
+.doctor-image{
+    width:100px;
+    height:100px;
+    margin:auto;
+    border-radius:50%;
+    background:#e0f2fe;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+}
+
+.doctor-card h3{
+    margin-top:20px;
+    color:#0f172a;
+}
+
+.doctor-card h4{
+    color:#0ea5e9;
+    margin:10px 0;
+}
+
+.profile-btn{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    background:#0ea5e9;
+    color:white;
+    padding:12px 25px;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.profile-btn:hover{
+    background:#0284c7;
+}
+
+</style>
+
+{% endblock %}

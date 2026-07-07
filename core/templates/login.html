@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="login-left">
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Login to manage your appointments,
+                view medical records, and connect with
+                our healthcare professionals.
+            </p>
+
+            <ul>
+                <li>✓ Book Appointments Online</li>
+                <li>✓ Access Medical History</li>
+                <li>✓ Manage Upcoming Visits</li>
+                <li>✓ Secure Patient Dashboard</li>
+            </ul>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="login-right">
+
+            <h2>Patient Login</h2>
+
+            {% if message %}
+            <div class="error-message">
+                {{ message }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter Username"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter Password"
+                        required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="{% url 'register' %}">
+                    Register Here
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.login-section{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 5%;
+    background:#f8fafc;
+}
+
+.login-container{
+    width:100%;
+    max-width:1200px;
+    display:flex;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+/* LEFT PANEL */
+
+.login-left{
+    width:45%;
+    padding:60px 50px;
+    background:linear-gradient(
+        135deg,
+        #14b8a6,
+        #0ea5e9,
+        #2563eb
+    );
+    color:white;
+}
+
+.login-left h1{
+    font-size:44px;
+    margin-bottom:20px;
+}
+
+.login-left p{
+    font-size:18px;
+    line-height:32px;
+    margin-bottom:30px;
+}
+
+.login-left ul{
+    list-style:none;
+}
+
+.login-left li{
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+/* RIGHT PANEL */
+
+.login-right{
+    width:55%;
+    padding:60px;
+}
+
+.login-right h2{
+    text-align:center;
+    margin-bottom:35px;
+    color:#0f172a;
+    font-size:32px;
+}
+
+.input-group{
+    margin-bottom:22px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#0ea5e9;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#0ea5e9;
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    background:#0284c7;
+}
+
+.register-link{
+    margin-top:20px;
+    text-align:center;
+}
+
+.register-link a{
+    text-decoration:none;
+    color:#0ea5e9;
+    font-weight:600;
+}
+
+.error-message{
+    background:#fee2e2;
+    color:#dc2626;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,358 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Your Health Is Our Priority</h1>
+
+        <p>
+            Book appointments with experienced doctors,
+            manage patient records, and receive quality healthcare services.
+        </p>
+
+        <a href="/book/" class="hero-btn">
+            Book Appointment
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="services">
+
+    <h2>Our Services</h2>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <h3>👨‍⚕️ Specialist Doctors</h3>
+            <p>Consult experienced doctors from various departments.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>📅 Online Booking</h3>
+            <p>Schedule appointments anytime from anywhere.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>📋 Medical Records</h3>
+            <p>Maintain patient history securely and efficiently.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="why-us">
+
+    <h2>Why Choose Us?</h2>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <h3>24/7 Support</h3>
+            <p>Dedicated support for patients round the clock.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Qualified Doctors</h3>
+            <p>Highly trained and experienced healthcare professionals.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Modern Facilities</h3>
+            <p>Advanced healthcare technology and infrastructure.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DOCTOR SECTION -->
+
+<section class="doctors">
+
+    <h2>Our Departments</h2>
+
+    <div class="doctor-container">
+
+        <div class="doctor-card">
+            <h3>🫀 Cardiology</h3>
+            <p>Heart and cardiovascular care.</p>
+        </div>
+
+        <div class="doctor-card">
+            <h3>🧠 Neurology</h3>
+            <p>Brain and nervous system specialists.</p>
+        </div>
+
+        <div class="doctor-card">
+            <h3>🦴 Orthopedics</h3>
+            <p>Bone and joint treatments.</p>
+        </div>
+
+        <div class="doctor-card">
+            <h3>👶 Pediatrics</h3>
+            <p>Healthcare services for children.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>50+</h2>
+        <p>Expert Doctors</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>10K+</h2>
+        <p>Happy Patients</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>15+</h2>
+        <p>Departments</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>24/7</h2>
+        <p>Emergency Support</p>
+    </div>
+
+</section>
+<style>
+
+/* HERO */
+
+.hero{
+    height:550px;
+    background:linear-gradient(
+        135deg,
+        #14b8a6,
+        #0ea5e9,
+        #2563eb
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    border-radius:0 0 40px 40px;
+}
+
+.hero-content{
+    width:70%;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+.hero-content p{
+    font-size:22px;
+    line-height:38px;
+    margin-bottom:35px;
+    color:#f8fafc;
+}
+
+.hero-btn{
+    text-decoration:none;
+    background:white;
+    color:#0ea5e9;
+    padding:16px 35px;
+    border-radius:50px;
+    font-weight:600;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    background:#f1f5f9;
+    transform:translateY(-3px);
+}
+
+/* SERVICES */
+
+.services{
+    padding:90px 8%;
+    text-align:center;
+    background:#f8fafc;
+}
+
+.services h2{
+    font-size:40px;
+    color:#0f172a;
+    margin-bottom:50px;
+}
+
+.service-container{
+    display:flex;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.service-card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    flex:1;
+    transition:.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+}
+
+.service-card h3{
+    color:#0ea5e9;
+    margin-bottom:15px;
+}
+
+.service-card p{
+    color:#64748b;
+    line-height:28px;
+}
+
+/* WHY CHOOSE US */
+
+.why-us{
+    background:#ecfeff;
+    padding:90px 8%;
+    text-align:center;
+}
+
+.why-us h2{
+    font-size:40px;
+    color:#0f172a;
+}
+
+.why-container{
+    display:flex;
+    gap:25px;
+    margin-top:45px;
+}
+
+.why-card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    flex:1;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.why-card:hover{
+    transform:translateY(-8px);
+}
+
+.why-card h3{
+    color:#14b8a6;
+    margin-bottom:15px;
+}
+
+.why-card p{
+    color:#64748b;
+    line-height:28px;
+}
+
+/* DEPARTMENTS */
+
+.doctors{
+    padding:90px 8%;
+    text-align:center;
+    background:#f8fafc;
+}
+
+.doctors h2{
+    font-size:40px;
+    color:#0f172a;
+}
+
+.doctor-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:45px;
+}
+
+.doctor-card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.doctor-card:hover{
+    transform:translateY(-8px);
+}
+
+.doctor-card h3{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.doctor-card p{
+    color:#64748b;
+}
+
+/* STATS */
+
+.stats{
+    padding:90px 8%;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    background:#f8fafc;
+    flex-wrap:wrap;
+}
+
+.stat-box{
+    width:250px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+    border-top:5px solid #0ea5e9;
+}
+
+.stat-box:hover{
+    transform:translateY(-10px);
+}
+
+.stat-box h2{
+    font-size:48px;
+    color:#0ea5e9;
+    margin-bottom:10px;
+}
+
+.stat-box p{
+    color:#475569;
+    font-size:18px;
+    font-weight:600;
+}
+</style>
+
+{% endblock %}

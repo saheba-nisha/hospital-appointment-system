@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <!-- Welcome Section -->
+
+    <div class="welcome-card">
+
+        <h1>
+            Welcome, {{ request.user.first_name }} 👋
+        </h1>
+
+        <p>
+            Manage your appointments and healthcare records.
+        </p>
+
+    </div>
+   
+
+    <!-- Statistics -->
+
+    <!-- Statistics -->
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h2>{{ total_appointments }}</h2>
+        <p>Total Appointments</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ upcoming_appointments }}</h2>
+        <p>Upcoming Appointments</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_doctors }}</h2>
+        <p>Available Doctors</p>
+    </div>
+
+</div>
+
+    <!-- Quick Actions -->
+
+    <div class="action-section">
+
+        <h2>Quick Actions</h2>
+
+        <div class="action-buttons">
+
+            <a href="/book/" class="action-btn">
+                📅 Book Appointment
+            </a>
+
+            <a href="/doctors/" class="action-btn">
+                👨‍⚕️ View Doctors
+            </a>
+
+            <a href="{% url 'my_appointments' %}"class="action-btn">📋 My Appointments</a>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Activity -->
+
+    <div class="activity-card">
+
+    <h2>Recent Appointments</h2>
+
+    {% for appointment in appointments %}
+
+    <div class="activity-item">
+
+        <h3>
+            Dr. {{ appointment.doctor.name }}
+        </h3>
+
+        <p>
+            {{ appointment.appointment_date }}
+            |
+            {{ appointment.appointment_time }}
+        </p>
+
+        <p>
+            Status:
+            <strong>{{ appointment.status }}</strong>
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <p>No appointments found.</p>
+
+    {% endfor %}
+
+</div>
+
+</section>
+
+<style>
+
+.dashboard{
+    padding:50px 8%;
+    background:#f8fafc;
+    min-height:100vh;
+}
+
+/* Welcome */
+
+.welcome-card{
+    background:linear-gradient(
+        135deg,
+        #14b8a6,
+        #0ea5e9,
+        #2563eb
+    );
+    color:white;
+    padding:40px;
+    border-radius:20px;
+    margin-bottom:40px;
+}
+
+.welcome-card h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+/* Stats */
+
+.stats-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.stat-card{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.stat-card h2{
+    color:#0ea5e9;
+    font-size:40px;
+}
+
+.stat-card p{
+    color:#64748b;
+    margin-top:10px;
+}
+
+/* Quick Actions */
+
+.action-section{
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    margin-bottom:40px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.action-section h2{
+    margin-bottom:25px;
+}
+
+.action-buttons{
+    display:flex;
+    gap:20px;
+}
+
+.action-btn{
+    text-decoration:none;
+    background:#0ea5e9;
+    color:white;
+    padding:15px 25px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.action-btn:hover{
+    background:#0284c7;
+}
+
+/* Activity */
+
+.activity-card{
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.activity-card h2{
+    margin-bottom:25px;
+}
+
+.activity-item{
+    border-left:4px solid #0ea5e9;
+    padding-left:20px;
+    margin-bottom:25px;
+}
+
+.activity-item h3{
+    color:#0f172a;
+}
+
+.activity-item p{
+    color:#64748b;
+    margin-top:5px;
+}
+
+</style>
+
+{% endblock %}

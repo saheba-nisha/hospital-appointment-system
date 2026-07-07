@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="register-section">
+
+    <div class="register-container">
+
+        <div class="register-left">
+
+            <h1>Create Your Account</h1>
+
+            <p>
+                Join our Hospital Appointment System and book
+                appointments with specialist doctors anytime.
+            </p>
+
+            <ul>
+                <li>✓ Easy Appointment Booking</li>
+                <li>✓ View Medical History</li>
+                <li>✓ Secure Patient Records</li>
+                <li>✓ 24/7 Healthcare Support</li>
+            </ul>
+
+        </div>
+
+        <div class="register-right">
+
+            <h2>Patient Registration</h2>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    {{ form.first_name }}
+                </div>
+
+                <div class="input-group">
+                    <label>Username</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    {{ form.email }}
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    {{ form.password }}
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="{% url 'login' %}">
+                    Login Here
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.register-section{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 5%;
+    background:#f8fafc;
+}
+
+.register-container{
+    width:100%;
+    max-width:1200px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    display:flex;
+}
+
+/* LEFT SIDE */
+
+.register-left{
+    width:45%;
+    background:linear-gradient(
+        135deg,
+        #14b8a6,
+        #0ea5e9,
+        #2563eb
+    );
+    color:white;
+    padding:60px 50px;
+}
+
+.register-left h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.register-left p{
+    font-size:18px;
+    line-height:32px;
+    margin-bottom:30px;
+}
+
+.register-left ul{
+    list-style:none;
+}
+
+.register-left li{
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+/* RIGHT SIDE */
+
+.register-right{
+    width:55%;
+    padding:60px;
+}
+
+.register-right h2{
+    text-align:center;
+    margin-bottom:35px;
+    color:#0f172a;
+    font-size:32px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#0ea5e9;
+}
+
+.register-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#0ea5e9;
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.register-btn:hover{
+    background:#0284c7;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:20px;
+}
+
+.login-link a{
+    text-decoration:none;
+    color:#0ea5e9;
+    font-weight:600;
+}
+
+</style>
+
+{% endblock %}

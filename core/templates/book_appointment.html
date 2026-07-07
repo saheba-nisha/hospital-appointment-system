@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="booking-section">
+
+    <div class="booking-card">
+
+        <h1>📅 Book Appointment</h1>
+
+        <p>
+            Schedule an appointment with our specialist doctors.
+        </p>
+
+        {% if message %}
+        <div class="error-box">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Select Doctor</label>
+
+            <select name="doctor" required>
+
+                <option value="">
+                    Choose Doctor
+                </option>
+
+                {% for doctor in doctors %}
+
+                <option value="{{ doctor.id }}">
+                    Dr. {{ doctor.name }} - {{ doctor.specialization }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label>Appointment Date</label>
+
+            <input
+                type="date"
+                name="appointment_date"
+                required
+            >
+
+            <label>Appointment Time</label>
+
+            <input
+                type="time"
+                name="appointment_time"
+                required
+            >
+
+            <button type="submit">
+                Book Appointment
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<style>
+
+.booking-section{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f8fafc;
+    padding:40px;
+}
+
+.booking-card{
+    width:500px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.booking-card h1{
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.booking-card p{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:30px;
+}
+
+.booking-card label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+.booking-card select,
+.booking-card input{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.booking-card button{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#0ea5e9;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.booking-card button:hover{
+    background:#0284c7;
+}
+
+.error-box{
+    background:#fee2e2;
+    color:#dc2626;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+</style>
+
+{% endblock %}

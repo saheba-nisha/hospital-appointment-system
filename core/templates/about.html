@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="about-section">
+
+    <div class="about-banner">
+
+        <h1>About Our Hospital</h1>
+
+        <p>
+            Providing quality healthcare services with
+            experienced doctors and modern facilities.
+        </p>
+
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-card">
+
+            <h2>🏥 Who We Are</h2>
+
+            <p>
+                Our Hospital Appointment Management System
+                is designed to simplify healthcare services.
+                Patients can easily register, book appointments,
+                check doctor availability, and manage their
+                healthcare journey online.
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <h2>🎯 Our Mission</h2>
+
+            <p>
+                To provide accessible, efficient, and
+                patient-centered healthcare services through
+                technology and professional medical care.
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <h2>👨‍⚕️ Our Doctors</h2>
+
+            <p>
+                Our team includes qualified specialists in
+                Cardiology, Neurology, Orthopedics,
+                Pediatrics, and many other medical fields.
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <h2>⭐ Why Choose Us?</h2>
+
+            <ul>
+                <li>Easy Online Appointment Booking</li>
+                <li>Experienced Medical Professionals</li>
+                <li>Modern Healthcare Facilities</li>
+                <li>Quick Access to Doctor Availability</li>
+                <li>Secure Patient Management System</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.about-section{
+    background:#f8fafc;
+    min-height:100vh;
+    padding-bottom:60px;
+}
+
+.about-banner{
+    background:linear-gradient(
+        135deg,
+        #14b8a6,
+        #0ea5e9,
+        #2563eb
+    );
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.about-banner h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.about-banner p{
+    font-size:20px;
+}
+
+.about-content{
+    width:90%;
+    max-width:1200px;
+    margin:50px auto;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+
+.about-card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.about-card h2{
+    color:#0ea5e9;
+    margin-bottom:15px;
+}
+
+.about-card p,
+.about-card li{
+    color:#475569;
+    line-height:28px;
+}
+
+.about-card ul{
+    padding-left:20px;
+}
+
+@media(max-width:768px){
+
+.about-content{
+    grid-template-columns:1fr;
+}
+
+.about-banner h1{
+    font-size:36px;
+}
+
+}
+
+</style>
+
+{% endblock %}

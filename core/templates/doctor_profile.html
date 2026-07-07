@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="doctor-profile">
+
+    <div class="profile-card">
+
+        <div class="image-section">
+
+            {% if doctor.doctor_image %}
+
+            <img
+                src="{{ doctor.doctor_image.url }}"
+                alt="{{ doctor.name }}"
+            >
+
+            {% endif %}
+
+        </div>
+
+        <div class="info-section">
+
+            <h1>
+                Dr. {{ doctor.name }}
+            </h1>
+
+            <p>
+                <strong>Specialization:</strong>
+                {{ doctor.specialization }}
+            </p>
+
+            <p>
+                <strong>Qualification:</strong>
+                {{ doctor.qualification }}
+            </p>
+
+            <p>
+                <strong>Experience:</strong>
+                {{ doctor.experience }} Years
+            </p>
+
+            <a href="/book/" class="book-btn">
+                Book Appointment
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.doctor-profile{
+    min-height:100vh;
+    background:#f8fafc;
+    padding:60px;
+}
+
+.profile-card{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    display:flex;
+    gap:40px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.image-section img{
+    width:300px;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.info-section{
+    flex:1;
+}
+
+.info-section h1{
+    color:#0f172a;
+    margin-bottom:20px;
+}
+
+.info-section p{
+    font-size:18px;
+    margin-bottom:15px;
+    color:#475569;
+}
+
+.book-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#0ea5e9;
+    color:white;
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+</style>
+
+{% endblock %}

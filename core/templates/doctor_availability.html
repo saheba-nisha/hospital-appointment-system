@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="availability-section">
+
+    <div class="page-title">
+        <h1>Doctor Availability</h1>
+        <p>Check available doctors and consultation slots</p>
+    </div>
+
+    <div class="availability-container">
+
+        {% for item in availability %}
+
+        <div class="availability-card">
+
+            <div class="doctor-header">
+                <h2>👨‍⚕️ Dr. {{ item.doctor.name }}</h2>
+            </div>
+
+            <div class="info-box">
+                <p>
+                    <strong>Date:</strong>
+                    {{ item.date }}
+                </p>
+
+                <p>
+                    <strong>Time:</strong>
+                    {{ item.time_slot }}
+                </p>
+            </div>
+
+            {% if item.is_available %}
+
+                <div class="available">
+                    ✅ Available
+                </div>
+
+                <a href="{% url 'book_appointment' %}" class="book-btn">
+                    Book Now
+                </a>
+
+            {% else %}
+
+                <div class="not-available">
+                    ❌ Not Available
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<style>
+
+.availability-section{
+    background:#f4f8fc;
+    min-height:100vh;
+    padding:60px 8%;
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.page-title h1{
+    font-size:42px;
+    color:#0f172a;
+}
+
+.page-title p{
+    color:#64748b;
+    font-size:18px;
+}
+
+.availability-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.availability-card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.availability-card:hover{
+    transform:translateY(-5px);
+}
+
+.doctor-header h2{
+    color:#0f172a;
+    margin-bottom:20px;
+}
+
+.info-box{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.info-box p{
+    margin:10px 0;
+    color:#475569;
+}
+
+.available{
+    background:#dcfce7;
+    color:#15803d;
+    padding:12px;
+    text-align:center;
+    border-radius:10px;
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.not-available{
+    background:#fee2e2;
+    color:#dc2626;
+    padding:12px;
+    text-align:center;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.book-btn{
+    display:block;
+    text-align:center;
+    background:#0ea5e9;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.book-btn:hover{
+    background:#0284c7;
+}
+
+</style>
+
+{% endblock %}

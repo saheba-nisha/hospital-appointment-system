@@ -1,0 +1,36 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background:#f8fafc;
+}
+
+        .container {
+            padding: 20px;
+            margin-bottom: 60px; /* space for footer */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    {% include 'header.html' %}
+
+    <!-- PAGE CONTENT -->
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- FOOTER -->
+    {% include 'footer.html' %}
+
+</body>
+</html>
